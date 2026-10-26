@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# OpenCode AI terminal client
+# https://opencode.ai/console
+
+
+curl -fsSL https://opencode.ai/v2/install | bash
