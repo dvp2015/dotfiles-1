@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Проверить состояние батареи ноутбука
+
+upower -i $(upower -e | grep -i battery) | \
+awk '/energy-full:/ {f=$2} /energy-full-design:/ {d=$2} \
+END {printf "Здоровье: %.1f%%\nИзнос: %.1f%%\n", (f/d)*100, 100-(f/d)*100}'   
