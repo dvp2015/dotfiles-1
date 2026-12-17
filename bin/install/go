@@ -15,7 +15,7 @@ drop_go() {
 }
 
 install_go() {
-    local go_version=1.24.5
+    local go_version="$(lastversion golang/go)"
     local go_base_name=go${go_version}
     local go_file_name=${go_base_name}.linux-amd64.tar.gz
     local go_url="https://golang.org/dl/${go_file_name}"
@@ -35,7 +35,7 @@ install_go() {
 }
 
 #
-# Jump: https://github.com/gsamokovarov/jump
+# Jump: https://github.com/gsamokovarov/jump, replaced with zoxide
 # Lazy Git: https://github.com/jesseduffield/lazygit
 # Run github actions locally with act: https://github.com/nektos/act
 # Basel: Cmake alternative
@@ -45,6 +45,7 @@ install_go() {
 
 # Failed to install with 'go install':
 # jj:  JSON stream editor, https://github.com/tidwall/jj (not packaged, install from source)
+# yq: like jq, but also for yaml, csv, tsv... https://github.com/mikefarah/yq
 
 packages=(
     # gsamokovarov/jump
@@ -52,6 +53,7 @@ packages=(
     nektos/act
     bazelbuild/bazelisk
     reviewdog/reviewdog/cmd/reviewdog
+    mikefarah/yq
 )
 
 install_packages() {
