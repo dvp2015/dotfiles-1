@@ -14,8 +14,8 @@ set -euxo pipefail
 # kk
 # zoxide - cd alternative
 
-PIP=(pipx)
-PIPX=(lastversion)
+# PIP=(pipx)
+# PIPX=(lastversion)
 CARGO=(
     alacrity # terminal emulation using GPU
     du-dust  # improved du
@@ -24,7 +24,10 @@ CARGO=(
     felix    
     git-delta 
     just 
-    ripgrep 
+    just-mcp
+    nu
+    ripgrep
+    tlrc
     zoxide
 )
 APT=(
@@ -38,13 +41,13 @@ APT=(
     wget 
     xclip
 )
-NPM="tldr"
+# NPM="tldr"
 
-pip install ${PIP[@]}
-pipx install ${PIPX[@]}
+# pip install ${PIP[@]}
+# pipx install ${PIPX[@]}
 sudo apt-get install ${APT[@]}
 cargo install ${CARGO[@]}
-npm install -g ${NPM[@]}
+# npm install -g ${NPM[@]}
 
 
 # vim: set ts=4 sw=4 tw=92 ss:q=0 ft=sh et ai :
