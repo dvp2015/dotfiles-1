@@ -4,9 +4,14 @@
 # dvp: the above instruction is obsolete - don't use apt-key
 #      the following fixes this
 
-wget -O YANDEX-DISK-KEY.GPG http://repo.yandex.ru/yandex-disk/YANDEX-DISK-KEY.GPG
-cat YANDEX-DISK-KEY.GPG | sudo gpg --dearmor -q -o /etc/apt/keyrings/yandex-disk.gpg
-record="deb [signed-by=/etc/apt/keyrings/yandex-disk.gpg] http://repo.yandex.ru/yandex-disk/deb/ stable main"
-sudo echo "$record" | sudo tee -a /etc/apt/sources.list.d/yandex-disk.list
-sudo apt-get update
-sudo apt-get install yandex-disk
+# wget -O YANDEX-DISK-KEY.GPG http://repo.yandex.ru/yandex-disk/YANDEX-DISK-KEY.GPG
+# cat YANDEX-DISK-KEY.GPG | sudo gpg --dearmor -q -o /etc/apt/keyrings/yandex-disk.gpg
+# record="deb [signed-by=/etc/apt/keyrings/yandex-disk.gpg] http://repo.yandex.ru/yandex-disk/deb/ stable main"
+# sudo echo "$record" | sudo tee -a /etc/apt/sources.list.d/yandex-disk.list
+# sudo apt-get update
+# sudo apt-get install yandex-disk
+
+# Установка по рецепту выше дает не последнюю версию, это вызывало проблемы
+# На Lenovo заработало после прямого скачивания и установки в наглую:
+wget -Nc https://repo.yandex.ru/yandex-disk/yandex-disk_latest_amd64.deb
+sudo apt install yandex-disk_latest_amd64.deb
