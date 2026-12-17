@@ -53,7 +53,7 @@ packages=(
     nektos/act
     bazelbuild/bazelisk
     reviewdog/reviewdog/cmd/reviewdog
-    mikefarah/yq
+    mikefarah/yq/v4
 )
 
 install_packages() {
