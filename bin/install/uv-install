@@ -1,18 +1,24 @@
 #!/bin/bash
 
+#
+# lastversion: find/rertrieve last versiion of a package
+#   https://github.com/dvershinin/lastversion
+#
 uv tool install --with requests[socks] --force lastversion
+
+# Python extension and wheel build helpers
+uv tool install auditwheel --with patchelf  --reinstall
 uv tool install build --reinstall
-uv tool install eliot-tree --reinstall
-# uv tool install nox --with nox-uv --with jinja2 --reinstall
-# uv tool install poetry --reinstall
-# uv tool install pylint --with pylint-per-file-ignores  --reinstall
+uv tool install repairwheel  --reinstall
 uv tool install twine  --reinstall
-uv tool install ty  --reinstall
+
+# Visualize eliot JSON log files
+uv tool install eliot-tree --reinstall
+
 # https://github.com/sharkdp/shell-functools
 uv tool install shell-functools  --reinstall  
-# https://pypi.org/project/sp-repo-review/
+
+# Scientific Python repo review, https://pypi.org/project/sp-repo-review/
 uv tool install sp-repo-review --with click --with rich-click  --reinstall
-uv tool install auditwheel --with patchelf  --reinstall
-uv tool install repairwheel  --reinstall
-#
+
 

@@ -6,18 +6,33 @@ set -euxo pipefail
 
 # Utilities:
 
-# lastversion: find/rertrieve last versiion of a package
-#   https://github.com/dvershinin/lastversion
 #
-# - tldr, man pages replacement
+# - tldr, man pages replacement (Rust package tlrc)
 #   https://github.com/tldr-pages/tldr
-# kk
+# 
 # zoxide - cd alternative
+#
+# plocate - fast file search, https://man.archlinux.org/man/plocate.1
+#
 
-# PIP=(pipx)
-# PIPX=(lastversion)
+APT=(
+    bat 
+    chafa
+    curl 
+    git
+    glances
+    libfontconfig1-dev
+    plocate
+    pkg-config
+    tmux 
+    wget 
+    xclip
+)
+sudo apt update
+sudo apt-get install ${APT[@]}
+
 CARGO=(
-    alacrity # terminal emulation using GPU
+    alacritty # terminal emulation using GPU
     du-dust  # improved du
     eza      # ... ll
     fd-find
@@ -30,24 +45,8 @@ CARGO=(
     tlrc
     zoxide
 )
-APT=(
-    bat 
-    chafa
-    curl 
-    git
-    glances
-    mlocate
-    tmux 
-    wget 
-    xclip
-)
-# NPM="tldr"
+cargo install ${CARGO[@]} --locked
 
-# pip install ${PIP[@]}
-# pipx install ${PIPX[@]}
-sudo apt-get install ${APT[@]}
-cargo install ${CARGO[@]}
-# npm install -g ${NPM[@]}
 
 
 # vim: set ts=4 sw=4 tw=92 ss:q=0 ft=sh et ai :
